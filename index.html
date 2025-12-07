@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -41,6 +41,17 @@
       padding: 1rem 0;
       border-bottom: 1px solid rgba(255, 0, 0, 0.2);
       transition: all 0.3s ease;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
     }
 
     .nav-logo {
@@ -541,7 +552,10 @@
   <header>
     <div class="container">
       <div class="logo">
-        <h1 class="nav-logo">Vegard Studio</h1>
+        <div class="logo-container">
+          <img src="logo.jpg" alt="Phoenix Icon" class="logo-icon">
+          <h1 class="nav-logo">Vegard Studio</h1>
+        </div>
       </div>
       <nav>
         <ul>
