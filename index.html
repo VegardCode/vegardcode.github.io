@@ -4,146 +4,772 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Vegard Studio</title>
-
-  <!-- Favicon / Фавиконка -->
-  <link rel="icon" href="favico.png" type="image/png">
-  <link rel="apple-touch-icon" href="favico.png">
-  <link rel="shortcut icon" href="favico.png" type="image/x-icon">
-  <meta name="theme-color" content="#1a001f">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com "></script>
-
-  <!-- Custom Tailwind Config -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Arial', 'sans-serif'],
-          },
-          animation: {
-            glitch: 'glitch 1.5s infinite',
-            fadeIn: 'fadeIn 1s forwards',
-            pulseSlow: 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          },
-          keyframes: {
-            glitch: {
-              '0%': { transform: 'translate(0)' },
-              '20%': { transform: 'translate(-2px, 2px)' },
-              '40%': { transform: 'translate(-2px, -2px)' },
-              '60%': { transform: 'translate(2px, 2px)' },
-              '80%': { transform: 'translate(2px, -2px)' },
-              '100%': { transform: 'translate(0)' },
-            },
-            fadeIn: {
-              to: { opacity: '1' },
-            },
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    .bg-grid-pattern {
-      background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
-      background-size: 40px 40px;
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .glitch-text {
-      position: relative;
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000;
       color: #fff;
-      text-shadow:
-        -1px -1px 0 #00ffcc,
-         1px -1px 0 #ff00cc,
-        -1px 1px 0 #ffcc00,
-         1px 1px 0 #cc00ff;
-      animation: glitch 1.5s infinite;
+      overflow-x: hidden;
+      transition: all 0.5s ease;
     }
 
-    .glitch-layer {
-      content: attr(data-text);
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.7);
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff0000;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo:hover {
+      color: #ff4d4d;
+      text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff0000;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #000000, #1a1a1a);
+    }
+
+    .hero-bg {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      clip: rect(0, 9999px, 0, 0);
-      color: transparent;
-      text-shadow: none;
-      animation: glitch 2s infinite;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 0, 0.1) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 60%);
+      animation: pulseBg 10s infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.6; }
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 10;
+      position: relative;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: #ff0000;
+      text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+      animation: fadeInUp 1s ease forwards, glowPulse 2s infinite alternate;
+      opacity: 0;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      color: #ccc;
+      margin-bottom: 2rem;
+      max-width: 800px;
+      line-height: 1.6;
+      animation: fadeInUp 1.2s ease forwards;
+      opacity: 0;
+      animation-delay: 0.3s;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: #ff0000;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+      animation: fadeInUp 1.4s ease forwards;
+      opacity: 0;
+      animation-delay: 0.6s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Projects Section */
+    .projects {
+      padding: 10rem 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #000, #111, #000);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      color: #ff0000;
+      margin-bottom: 3rem;
+      text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+      animation: fadeInDown 1s ease forwards, titleGlow 3s infinite alternate;
+      opacity: 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      justify-items: center;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 0, 0, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+      animation-delay: 0.2s;
+      z-index: 5;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+      border-color: #ff0000;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-icon {
+      font-size: 3rem;
+      color: #ff0000;
+      margin-bottom: 1rem;
+      animation: pulseIcon 2s infinite alternate, floatIcon 3s infinite ease-in-out;
+    }
+
+    @keyframes pulseIcon {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    @keyframes floatIcon {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .project-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+
+    .project-card:hover h3 {
+      color: #ff0000;
+    }
+
+    .project-card p {
+      color: #aaa;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .project-card:hover p {
+      color: #fff;
+    }
+
+    .project-link {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #ff0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .project-link:hover::before {
+      left: 100%;
+    }
+
+    .project-link:hover {
+      background: #ff4d4d;
+      transform: scale(1.05);
+    }
+
+    /* Warning Section */
+    .warning {
+      padding: 6rem 0;
+      background: rgba(0, 0, 0, 0.9);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .warning h2 {
+      font-size: 2.5rem;
+      color: #ff0000;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+      animation: fadeInUp 1s ease forwards, warningGlow 2.5s infinite alternate;
+      opacity: 0;
+    }
+
+    .warning p {
+      font-size: 1.2rem;
+      color: #ccc;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+      animation: fadeInUp 1.2s ease forwards;
+      opacity: 0;
+      animation-delay: 0.3s;
+    }
+
+    .warning .btn-warning {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: #ff0000;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+      animation: fadeInUp 1.4s ease forwards;
+      opacity: 0;
+      animation-delay: 0.6s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .warning .btn-warning::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .warning .btn-warning:hover::before {
+      left: 100%;
+    }
+
+    .warning .btn-warning:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+    }
+
+    /* Social Buttons */
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      z-index: 5;
+      position: relative;
+    }
+
+    .social-btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: #ff0000;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+      text-decoration: none;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+      animation: socialBtnFloat 4s infinite ease-in-out;
+    }
+
+    .social-btn:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .social-btn:hover::before {
+      left: 100%;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+      background: #ff4d4d;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 20px rgba(255, 0, 0, 0.8); }
+      100% { text-shadow: 0 0 30px rgba(255, 0, 0, 1), 0 0 40px rgba(255, 0, 0, 0.8); }
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
+      100% { text-shadow: 0 0 25px rgba(255, 0, 0, 0.8), 0 0 35px rgba(255, 0, 0, 0.6); }
+    }
+
+    @keyframes warningGlow {
+      0% { text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+      100% { text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 30px rgba(255, 0, 0, 0.6); }
+    }
+
+    @keyframes socialBtnFloat {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Floating Elements */
+    .floating-element {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 0, 0, 0.2);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 15s infinite ease-in-out;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .floating-element-sm {
+      width: 30px;
+      height: 30px;
+      animation-duration: 12s;
+    }
+
+    .floating-element-lg {
+      width: 100px;
+      height: 100px;
+      animation-duration: 20s;
+      opacity: 0.1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(0) rotate(360deg);
+      }
+    }
+
+    /* Particle Effects */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(255, 0, 0, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 1), 0 0 20px rgba(255, 0, 0, 0.8);
+      animation: particleMove linear infinite, particleFlicker 1.5s infinite alternate;
+    }
+
+    @keyframes particleMove {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes particleFlicker {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .social-buttons {
+        flex-direction: column;
+        gap: 1rem;
+      }
     }
   </style>
 </head>
-<body class="bg-gradient-to-br from-gray-900 via-black to-purple-900 text-white min-h-screen font-sans overflow-x-hidden">
+<body>
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
 
-  <!-- Cover Section -->
-  <section class="relative flex flex-col items-center justify-center h-screen px-6 text-center">
-    <!-- Background Grid Pattern -->
-    <div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
-      <div class="w-full h-full bg-grid-pattern animate-pulse"></div>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <h1 class="nav-logo">Vegard Studio</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#projects">Проекты</a></li>
+          <li><a href="#warning">Предупреждение</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <!-- Title with Glitch Effect -->
-    <h1 class="text-6xl md:text-8xl font-extrabold relative z-10 mb-4 glitch-text">
-      Vegard Studio
-      <span class="glitch-layer" data-text="Vegard Studio">Vegard Studio</span>
-      <span class="glitch-layer" data-text="Vegard Studio">Vegard Studio</span>
-    </h1>
-
-    <!-- Subtitle with Fade-In Animation -->
-    <p class="text-lg md:text-2xl max-w-xl mx-auto mb-10 z-10 opacity-0 animate-fadeIn delay-700">
-      На этом сайте вы найдете множество полезных инструментов и бесплатный доступ к нейросетям.
-    </p>
-
-    <!-- Animated Button -->
-    <button onclick="window.location.href='https://vegardcode.github.io/VegardStudio/menu.html '"
-      class="z-10 px-8 py-4 text-lg font-bold text-black bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:from-pink-500 hover:via-purple-500 hover:to-blue-500 animate-pulse">
-      Начать
-    </button>
-
-    <!-- Floating Decorative Dots -->
-    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex gap-4 z-10">
-      <div class="w-5 h-5 rounded-full bg-pink-400 animate-bounce" style="animation-delay: 0.2s;"></div>
-      <div class="w-5 h-5 rounded-full bg-blue-400 animate-bounce" style="animation-delay: 0.4s;"></div>
-      <div class="w-5 h-5 rounded-full bg-purple-400 animate-bounce" style="animation-delay: 0.6s;"></div>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Vegard Studio</h1>
+      <p>Мой цифровой дневник IT-путешествия. Здесь я делюсь своими проектами, кодом и мыслями о технологиях.</p>
+      <a href="#projects" class="btn-primary">Посмотреть проекты</a>
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section class="py-20 px-6 bg-black bg-opacity-50 backdrop-blur-sm">
-    <h2 class="text-4xl font-bold text-center mb-12 neon-glow text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400">
-      Наши сервисы
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-      <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl shadow-lg border border-purple-600 hover:scale-105 transform transition-all duration-300 hover:shadow-purple-500/30 hover:border-purple-400 relative group">
-        <div class="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 opacity-0 group-hover:opacity-20 rounded-xl blur-md transition-opacity duration-300"></div>
-        <p class="text-lg relative z-10">Генерация временных почт для регистрации</p>
+  <!-- Projects Section -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <h2 class="section-title">Мои проекты</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon">🎮</div>
+          <h3>Игры</h3>
+          <p>Мои игровые проекты.</p>
+          <a href="#" class="project-link">Смотреть</a>
+        </div>
       </div>
-      <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl shadow-lg border border-purple-600 hover:scale-105 transform transition-all duration-300 hover:shadow-purple-500/30 hover:border-purple-400 relative group">
-        <div class="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 opacity-0 group-hover:opacity-20 rounded-xl blur-md transition-opacity duration-300"></div>
-        <p class="text-lg relative z-10">Языковая модель для ответов на вопросы и помощи в генерации текста</p>
-      </div>
-      <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl shadow-lg border border-purple-600 hover:scale-105 transform transition-all duration-300 hover:shadow-purple-500/30 hover:border-purple-400 relative group">
-        <div class="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 opacity-0 group-hover:opacity-20 rounded-xl blur-md transition-opacity duration-300"></div>
-        <p class="text-lg relative z-10">Бесплатная модель для генерации изображений</p>
-      </div>
-      <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl shadow-lg border border-purple-600 hover:scale-105 transform transition-all duration-300 hover:shadow-purple-500/30 hover:border-purple-400 relative group">
-        <div class="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 opacity-0 group-hover:opacity-20 rounded-xl blur-md transition-opacity duration-300"></div>
-        <p class="text-lg relative z-10">Бесплатная модель для генерации аудио</p>
+    </div>
+  </section>
+
+  <!-- Warning Section -->
+  <section class="warning" id="warning">
+    <div class="container">
+      <h2>Важное предупреждение</h2>
+      <p>Этот сайт размещен на бесплатном хостинге и не защищен антивирусом. На сайте нет никаких форм регистрации или сбора данных. Вы имеете полное право не доверять этому сайту. Все содержимое предоставляется "как есть".</p>
+      <div class="social-buttons">
+        <a href="https://t.me/Vegard_Studio_official" class="social-btn">Телеграм канал</a>
+        <a href="https://clk.li/tOeI" class="social-btn">YouTube канал</a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="py-8 text-center text-sm text-gray-500 border-t border-gray-800 mt-auto">
-    © <span id="year"></span> Vegard Studio. Все права защищены.
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#home">Главная</a>
+        <a href="#projects">Проекты</a>
+        <a href="#warning">Предупреждение</a>
+      </div>
+      <p>&copy; 2025 Vegard Studio. Сайт размещен на бесплатном хостинге. Никаких данных не собирается.</p>
+    </div>
   </footer>
 
+  <!-- Floating Elements -->
+  <div class="floating-element" style="top: 20%; left: 10%;"></div>
+  <div class="floating-element floating-element-lg" style="top: 40%; right: 15%;"></div>
+  <div class="floating-element floating-element-sm" style="bottom: 30%; left: 25%;"></div>
+  <div class="floating-element" style="bottom: 10%; right: 30%;"></div>
+  <div class="floating-element floating-element-sm" style="top: 60%; left: 5%;"></div>
+  <div class="floating-element floating-element-lg" style="bottom: 40%; right: 5%;"></div>
+
+  <!-- JavaScript for animations -->
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // Add animations on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      // Observe elements
+      document.querySelectorAll('.hero h1, .hero p, .btn-primary, .section-title, .project-card, .warning h2, .warning p, .social-btn').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Add floating elements dynamically
+      const floatCount = 10;
+      for (let i = 0; i < floatCount; i++) {
+        const element = document.createElement('div');
+        element.className = 'floating-element';
+        element.style.top = `${Math.random() * 100}%`;
+        element.style.left = `${Math.random() * 100}%`;
+        element.style.animationDelay = `${Math.random() * 5}s`;
+        element.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        document.body.appendChild(element);
+      }
+
+      // Create particles
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 150; // Increased particle count
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random properties
+        const size = Math.random() * 3 + 1;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const duration = Math.random() * 10 + 10;
+        const delay = Math.random() * 5;
+        const drift = (Math.random() - 0.5) * 200; // Random horizontal drift
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.top = `${posY}%`;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.setProperty('--drift', `${drift}px`);
+        
+        particlesContainer.appendChild(particle);
+      }
+
+      // Add dynamic particle movement with drift
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes particleMove {
+          0% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          90% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(-100vh) translateX(var(--drift, 0px));
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Smooth scrolling for links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>
