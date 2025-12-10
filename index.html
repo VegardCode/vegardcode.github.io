@@ -595,8 +595,8 @@
   <section class="social-links">
     <div class="container">
       <div class="social-buttons">
-        <a href="https://t.me/Vegard_Studio_official  " class="social-btn">Телеграм канал</a>
-        <a href="https://www.youtube.com/@Vegard_Studio  " class="social-btn">YouTube канал</a>
+        <a href="https://t.me/Vegard_Studio_official" class="social-btn">Телеграм канал</a>
+        <a href="https://www.youtube.com/@Vegard_Studio" class="social-btn">YouTube канал</a>
       </div>
     </div>
   </section>
@@ -713,6 +713,16 @@
           }
         });
       });
+
+      // Ensure the "Смотреть" link in the project card works correctly
+      const projectLink = document.querySelector('.project-link');
+      if (projectLink) {
+        projectLink.addEventListener('click', function(e) {
+          // If the href is a valid page (games.html), let the default behavior occur
+          // If you want to add any special behavior, you can do it here
+          console.log("Redirecting to games.html");
+        });
+      }
     });
   </script>
 </body>
