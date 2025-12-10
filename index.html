@@ -585,7 +585,7 @@
           <div class="project-icon">🎮</div>
           <h3>Игры</h3>
           <p>Мои игровые проекты.</p>
-          <a href="https://www.youtube.com/@Vegard_Studio" class="project-link">Смотреть</a>
+          <button onclick="openGamesPage()" class="project-link">Смотреть</button>
         </div>
       </div>
     </div>
@@ -714,6 +714,10 @@
         });
       });
     });
+
+    function openGamesPage() {
+      window.open('https://github.com/VegardCode/VegardStudio/blob/index/games.html', '_blank');
+    }
   </script>
 </body>
 </html>
