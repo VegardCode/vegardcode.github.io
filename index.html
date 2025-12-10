@@ -171,6 +171,7 @@
       animation-delay: 0.6s;
       position: relative;
       overflow: hidden;
+      text-decoration: none;
     }
 
     .btn-primary::before {
@@ -314,6 +315,7 @@
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .project-link::before {
@@ -388,6 +390,37 @@
       transform: translateY(-3px);
       box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
       background: #ff4d4d;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(255, 0, 0, 0.2);
+      margin-top: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ff0000;
+    }
+
+    footer p {
+      color: #888;
+      font-size: 0.9rem;
     }
 
     /* Animations */
@@ -541,6 +574,11 @@
         flex-direction: column;
         gap: 1rem;
       }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+      }
     }
   </style>
 </head>
@@ -586,6 +624,18 @@
           <h3>Игры</h3>
           <p>Мои игровые проекты, созданные с использованием различных технологий и движков.</p>
           <a href="https://vegardcode.github.io/VegardStudio/games.html" class="project-link" target="_blank">Перейти к играм</a>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">💻</div>
+          <h3>Веб-проекты</h3>
+          <p>Мои веб-приложения и сайты, созданные с использованием современных технологий.</p>
+          <a href="#projects" class="project-link">Скоро будет</a>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">🔧</div>
+          <h3>Инструменты</h3>
+          <p>Полезные утилиты и инструменты для разработчиков и не только.</p>
+          <a href="#projects" class="project-link">Скоро будет</a>
         </div>
       </div>
     </div>
@@ -652,19 +702,18 @@
 
       // Create particles
       const particlesContainer = document.getElementById('particles');
-      const particleCount = 150; // Increased particle count
+      const particleCount = 150;
 
       for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
         particle.classList.add('particle');
         
-        // Random properties
         const size = Math.random() * 3 + 1;
         const posX = Math.random() * 100;
         const posY = Math.random() * 100;
         const duration = Math.random() * 10 + 10;
         const delay = Math.random() * 5;
-        const drift = (Math.random() - 0.5) * 200; // Random horizontal drift
+        const drift = (Math.random() - 0.5) * 200;
         
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
@@ -699,17 +748,20 @@
       `;
       document.head.appendChild(style);
 
-      // Smooth scrolling for links
+      // Smooth scrolling for internal links only
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          const targetId = this.getAttribute('href');
-          const targetElement = document.querySelector(targetId);
-          if (targetElement) {
-            window.scrollTo({
-              top: targetElement.offsetTop - 80,
-              behavior: 'smooth'
-            });
+          const href = this.getAttribute('href');
+          // Only prevent default for internal links (starting with #)
+          if (href.startsWith('#') && href !== '#') {
+            e.preventDefault();
+            const targetElement = document.querySelector(href);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+              });
+            }
           }
         });
       });
@@ -717,4 +769,3 @@
   </script>
 </body>
 </html>
-
