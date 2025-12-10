@@ -43,6 +43,12 @@
       transition: all 0.3s ease;
     }
 
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .logo-container {
       display: flex;
       align-items: center;
@@ -52,6 +58,7 @@
       width: 40px;
       height: 40px;
       margin-right: 10px;
+      border-radius: 50%;
     }
 
     .nav-logo {
@@ -61,6 +68,7 @@
       text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
       letter-spacing: 1px;
       transition: all 0.3s ease;
+      text-decoration: none;
     }
 
     .nav-logo:hover {
@@ -72,7 +80,6 @@
       display: flex;
       list-style: none;
       gap: 2rem;
-      justify-content: center;
       align-items: center;
     }
 
@@ -171,6 +178,7 @@
       animation-delay: 0.6s;
       position: relative;
       overflow: hidden;
+      text-decoration: none;
     }
 
     .btn-primary::before {
@@ -314,6 +322,7 @@
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .project-link::before {
@@ -337,6 +346,12 @@
     }
 
     /* Social Buttons */
+    .social-links {
+      padding: 5rem 0;
+      position: relative;
+      background: linear-gradient(to top, #000, #111);
+    }
+
     .social-buttons {
       display: flex;
       justify-content: center;
@@ -388,6 +403,34 @@
       transform: translateY(-3px);
       box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
       background: #ff4d4d;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+      background: #000;
+      border-top: 1px solid rgba(255, 0, 0, 0.2);
+    }
+
+    .footer-links {
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ff0000;
+    }
+
+    footer p {
+      color: #666;
+      font-size: 0.9rem;
     }
 
     /* Animations */
@@ -541,6 +584,11 @@
         flex-direction: column;
         gap: 1rem;
       }
+
+      header .container {
+        flex-direction: column;
+        gap: 1rem;
+      }
     }
   </style>
 </head>
@@ -551,11 +599,9 @@
   <!-- Header -->
   <header>
     <div class="container">
-      <div class="logo">
-        <div class="logo-container">
-          <img src="logo.jpg" alt="Phoenix Icon" class="logo-icon">
-          <h1 class="nav-logo">Vegard Studio</h1>
-        </div>
+      <div class="logo-container">
+        <img src="logo.jpg" alt="Phoenix Icon" class="logo-icon">
+        <a href="#home" class="nav-logo">Vegard Studio</a>
       </div>
       <nav>
         <ul>
@@ -585,7 +631,7 @@
           <div class="project-icon">🎮</div>
           <h3>Игры</h3>
           <p>Мои игровые проекты, созданные с использованием различных технологий и движков.</p>
-          <a href="https://vegardcode.github.io/VegardStudio/games.html      " class="project-link">Перейти к играм</a>
+          <a href="games.html" class="project-link" target="_blank">Перейти к играм</a>
         </div>
       </div>
     </div>
@@ -595,8 +641,8 @@
   <section class="social-links">
     <div class="container">
       <div class="social-buttons">
-        <a href="https://t.me/Vegard_Studio_official      " class="social-btn">Телеграм канал</a>
-        <a href="https://www.youtube.com/@Vegard_Studio      " class="social-btn">YouTube канал</a>
+        <a href="https://t.me/Vegard_Studio_official" class="social-btn" target="_blank">Телеграм канал</a>
+        <a href="https://www.youtube.com/@Vegard_Studio" class="social-btn" target="_blank">YouTube канал</a>
       </div>
     </div>
   </section>
@@ -699,13 +745,15 @@
       `;
       document.head.appendChild(style);
 
-      // Smooth scrolling for links
+      // Smooth scrolling for anchor links
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-          e.preventDefault();
           const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
           const targetElement = document.querySelector(targetId);
           if (targetElement) {
+            e.preventDefault();
             window.scrollTo({
               top: targetElement.offsetTop - 80,
               behavior: 'smooth'
@@ -713,9 +761,39 @@
           }
         });
       });
+
+      // Header scroll effect
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+          header.style.background = 'rgba(0, 0, 0, 0.9)';
+          header.style.backdropFilter = 'blur(15px)';
+        } else {
+          header.style.background = 'rgba(0, 0, 0, 0.7)';
+          header.style.backdropFilter = 'blur(10px)';
+        }
+      });
+
+      // Fix для кнопки "Перейти к играм" - проверяем наличие файла games.html
+      const gamesLink = document.querySelector('a[href="games.html"]');
+      if (gamesLink) {
+        gamesLink.addEventListener('click', function(e) {
+          // Проверяем, существует ли файл games.html
+          fetch('games.html', { method: 'HEAD' })
+            .then(response => {
+              if (!response.ok) {
+                // Если файл не найден, показываем сообщение
+                e.preventDefault();
+                alert('Файл games.html не найден на сервере. Пожалуйста, создайте файл games.html в той же папке, что и этот файл.');
+              }
+            })
+            .catch(() => {
+              e.preventDefault();
+              alert('Файл games.html не найден. Пожалуйста, создайте этот файл.');
+            });
+        });
+      }
     });
   </script>
 </body>
 </html>
-
-
