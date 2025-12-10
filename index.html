@@ -316,6 +316,7 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
+      z-index: 20;
     }
 
     .project-link::before {
@@ -454,11 +455,6 @@
     @keyframes titleGlow {
       0% { text-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
       100% { text-shadow: 0 0 25px rgba(255, 0, 0, 0.8), 0 0 35px rgba(255, 0, 0, 0.6); }
-    }
-
-    @keyframes warningGlow {
-      0% { text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
-      100% { text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 30px rgba(255, 0, 0, 0.6); }
     }
 
     @keyframes socialBtnFloat {
@@ -661,24 +657,7 @@
   <!-- JavaScript -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // ТОЛЬКО плавная прокрутка для внутренних ссылок (начинающихся с #)
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          const targetId = this.getAttribute('href');
-          if (targetId !== '#') {
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-              window.scrollTo({
-                top: targetElement.offsetTop - 80,
-                behavior: 'smooth'
-              });
-            }
-          }
-        });
-      });
-
-      // Add animations on scroll
+      // ТОЛЬКО анимации при скролле - БЕЗ ПЕРЕХВАТА КЛИКОВ
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -688,12 +667,12 @@
         });
       }, { threshold: 0.1 });
 
-      // Observe elements
+      // Наблюдаем за элементами
       document.querySelectorAll('.hero h1, .hero p, .btn-primary, .section-title, .project-card, .social-btn').forEach(el => {
         observer.observe(el);
       });
 
-      // Add floating elements dynamically
+      // Добавляем плавающие элементы
       const floatCount = 10;
       for (let i = 0; i < floatCount; i++) {
         const element = document.createElement('div');
@@ -705,7 +684,7 @@
         document.body.appendChild(element);
       }
 
-      // Create particles
+      // Создаем частицы
       const particlesContainer = document.getElementById('particles');
       const particleCount = 150;
 
@@ -731,7 +710,7 @@
         particlesContainer.appendChild(particle);
       }
 
-      // Add dynamic particle movement with drift
+      // Добавляем стили для анимации частиц
       const style = document.createElement('style');
       style.textContent = `
         @keyframes particleMove {
@@ -752,6 +731,35 @@
         }
       `;
       document.head.appendChild(style);
+
+      // Плавная прокрутка ТОЛЬКО для якорных ссылок в шапке
+      document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId !== '#') {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+              });
+            }
+          }
+        });
+      });
+
+      // Для кнопки в герое тоже плавная прокрутка
+      document.querySelector('.btn-primary[href="#projects"]')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetElement = document.querySelector('#projects');
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
     });
   </script>
 </body>
