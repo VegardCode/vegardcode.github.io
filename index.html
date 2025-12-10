@@ -584,9 +584,8 @@
         <div class="project-card">
           <div class="project-icon">🎮</div>
           <h3>Игры</h3>
-          <p>Мои игровые проекты.</p>
-          <!-- Убран атрибут onclick -->
-          <button id="open-games-btn" class="project-link">Смотреть</button>
+          <p>Мои игровые проекты, созданные с использованием различных технологий и движков.</p>
+          <a href="https://vegardcode.github.io/VegardStudio/games.html" class="project-link">Перейти к играм</a>
         </div>
       </div>
     </div>
@@ -596,8 +595,8 @@
   <section class="social-links">
     <div class="container">
       <div class="social-buttons">
-        <a href="https://t.me/Vegard_Studio_official  " class="social-btn">Телеграм канал</a>
-        <a href="https://www.youtube.com/@Vegard_Studio  " class="social-btn">YouTube канал</a>
+        <a href="https://t.me/Vegard_Studio_official      " class="social-btn">Телеграм канал</a>
+        <a href="https://www.youtube.com/@Vegard_Studio      " class="social-btn">YouTube канал</a>
       </div>
     </div>
   </section>
@@ -714,27 +713,7 @@
           }
         });
       });
-
-      // --- НОВЫЙ КОД ДЛЯ ОБРАБОТКИ КНОПКИ ---
-      const openGamesButton = document.getElementById('open-games-btn');
-      if (openGamesButton) {
-        openGamesButton.addEventListener('click', () => {
-          // Адрес с лишними пробелами
-          let url = 'https://vegardcode.github.io/VegardStudio/games.html';
-          // Убираем пробелы с концов
-          url = url.trim();
-          // Открываем URL
-          window.open(url, '_blank');
-        });
-      }
-      // --- /КОНЕЦ НОВОГО КОДА ---
     });
-
-    // Функция больше не используется, но оставлю для совместимости на случай,
-    // если где-то ещё её вызывают, хотя сейчас это не так.
-    // function openGamesPage() {
-    //   window.open('https://github.com/VegardCode/VegardStudio/blob/index/games.html  ', '_blank'); // Старая строка с ошибкой
-    // }
   </script>
 </body>
 </html>
