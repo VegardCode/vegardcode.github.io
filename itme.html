@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .spark-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            animation: sparkle 3s infinite ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) translateY(-20px);
+            }
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px 50px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid #ff0000;
+            margin: 0 auto 30px;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ff0000, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 0 60px rgba(255, 0, 0, 0.6);
+            }
+        }
+
+        .about-section {
+            text-align: left;
+            margin: 0 auto;
+            max-width: 700px;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ccc;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 3px solid #ff0000;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.1);
+        }
+
+        .highlight {
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="spark-container" id="sparks"></div>
+    
+    <div class="content">
+        <div class="avatar">👤</div>
+        
+        <h1>Обо мне</h1>
+        
+        <div class="about-section">
+            <div class="about-text fade-in">
+                <p class="highlight">Привет!</p> Меня зовут Семён. Я увлекаюсь различными направлениями, включая музыку, монтаж, работу с графикой (Photoshop), инвестирование и программирование. Программирование стало основным фокусом моей профессиональной деятельности.</p><br>
+                
+                <p>Особый интерес вызывают нейросети: промт-инженеринг и вайбкодинг. При этом я стараюсь избегать чрезмерного использования автоматизированных решений, чтобы сосредоточиться на фундаментальных аспектах обучения.</p><br>
+                
+                <p>Данный сайт создан как любительский проект. Он размещён на бесплатном хостинге и разработан с использованием нейросетей, что позволило ускорить процесс создания. Углублённо изучать языки для вёрстки сайтов я пока не планирую, так как это выходит за рамки текущих задач (мне лень на самом деле).</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Создание анимированных искр
+        const sparkContainer = document.getElementById('sparks');
+        const numberOfSparks = 50;
+
+        for (let i = 0; i < numberOfSparks; i++) {
+            const spark = document.createElement('div');
+            spark.classList.add('spark');
+            
+            // Случайное положение
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            spark.style.left = `${posX}%`;
+            spark.style.top = `${posY}%`;
+            
+            // Случайная задержка для анимации
+            const delay = Math.random() * 5;
+            spark.style.animationDelay = `${delay}s`;
+            
+            // Случайная продолжительность анимации
+            const duration = 2 + Math.random() * 3;
+            spark.style.animationDuration = `${duration}s`;
+            
+            // Случайный размер
+            const size = 2 + Math.random() * 4;
+            spark.style.width = `${size}px`;
+            spark.style.height = `${size}px`;
+            
+            // Случайный оттенок красного
+            const redVariation = 150 + Math.floor(Math.random() * 105);
+            spark.style.backgroundColor = `rgb(${redVariation}, 0, 0)`;
+            
+            sparkContainer.appendChild(spark);
+        }
+
+        // Анимация появления текста
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+
