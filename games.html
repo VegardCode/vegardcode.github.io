@@ -100,22 +100,19 @@
             padding: 10px;
         }
 
-        /* Иконки платформ */
         .platform-badge {
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.8);
             color: #fff;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
             border: 1px solid #ff0000;
             font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
         }
 
         .game-info {
-            padding: 15px;
+            padding: 20px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
@@ -131,10 +128,10 @@
 
         .game-description {
             color: #ffcccc;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             line-height: 1.5;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         .game-button {
@@ -150,7 +147,6 @@
             text-align: center;
             font-weight: bold;
             text-decoration: none;
-            display: block;
         }
 
         .game-button:hover {
@@ -213,7 +209,7 @@
         </div>
 
         <div class="game-card">
-            <div class="game-image" style="background-image: url('https://disk.yandex.ru/i/e3_meu_RxDkiyA');">
+            <div class="game-image" style="background-image: url('e3_meu_RxDkiyA.png');">
                 <div class="platform-badge">📱 Android</div>
             </div>
             <div class="game-info">
@@ -261,7 +257,6 @@
                     this.x += this.speedX;
                     this.y += this.speedY;
                     this.life--;
-                    
                     if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height || this.life <= 0) {
                         this.x = Math.random() * canvas.width;
                         this.y = Math.random() * canvas.height;
@@ -274,29 +269,19 @@
                     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                     ctx.fillStyle = this.color;
                     ctx.fill();
-                    
-                    ctx.shadowColor = this.color;
-                    ctx.shadowBlur = 10;
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
                 }
             }
             
-            for (let i = 0; i < sparkCount; i++) {
-                sparks.push(new Spark());
-            }
+            for (let i = 0; i < sparkCount; i++) sparks.push(new Spark());
             
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
                 sparks.forEach(spark => {
                     spark.update();
                     spark.draw();
                 });
-                
                 requestAnimationFrame(animate);
             }
-            
             animate();
         });
 
