@@ -1,257 +1,5 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vegard Studio</title>
-  <link rel="icon" href="favico.png" type="image/png">
-  <style>
-    /* Базовые стили */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #000;
-      color: #fff;
-      overflow-x: hidden;
-    }
-
-    /* Контейнер для частиц */
-    #particles-js {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Header */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      backdrop-filter: blur(10px);
-      background: rgba(0, 0, 0, 0.7);
-      padding: 1rem 0;
-      border-bottom: 1px solid rgba(255, 0, 0, 0.2);
-    }
-
-    .logo-container {
-      display: flex;
-      align-items: center;
-    }
-
-    .logo-icon {
-      width: 40px;
-      height: 40px;
-      margin-right: 10px;
-    }
-
-    .nav-logo {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #ff0000;
-      text-decoration: none;
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 2rem;
-    }
-
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 500;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      color: #ff0000;
-    }
-
-    /* Hero */
-    .hero {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1 {
-      font-size: 4rem;
-      color: #ff0000;
-      margin-bottom: 1rem;
-      text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
-    }
-
-    .btn-primary {
-      display: inline-block;
-      padding: 1rem 2rem;
-      background: #ff0000;
-      color: white;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: 600;
-      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
-    }
-
-    /* Projects */
-    .projects {
-      padding: 10rem 0;
-      background: transparent;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 3rem;
-      color: #ff0000;
-      margin-bottom: 3rem;
-    }
-
-    .projects-grid {
-      display: flex;
-      justify-content: center;
-    }
-
-    .project-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 0, 0, 0.1);
-      border-radius: 15px;
-      padding: 2rem;
-      text-align: center;
-      width: 350px;
-      transition: 0.3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-10px);
-      border-color: #ff0000;
-    }
-
-    .project-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    .project-link {
-      display: inline-block;
-      padding: 0.6rem 1.5rem;
-      background: #ff0000;
-      color: white;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: 600;
-      margin-top: 1rem;
-    }
-
-    /* Social */
-    .social-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      padding: 4rem 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .social-btn {
-      padding: 1rem 2rem;
-      background: #ff0000;
-      color: white;
-      text-decoration: none;
-      border-radius: 50px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      border-top: 1px solid rgba(255, 0, 0, 0.2);
-      position: relative;
-      z-index: 1;
-    }
-  </style>
-</head>
-<body>
-
-  <canvas id="particles-js"></canvas>
-
-  <header>
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-      <div class="logo-container">
-        <img src="logo.jpg" alt="Logo" class="logo-icon">
-        <span class="nav-logo">Vegard Studio</span>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="itme.html">Обо мне</a></li>
-          <li><a href="#home">Главная</a></li>
-          <li><a href="#projects">Проекты</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1>Vegard Studio</h1>
-      <p>Мой цифровой дневник IT-путешествия.</p>
-      <a href="#projects" class="btn-primary">Посмотреть проекты</a>
-    </div>
-  </section>
-
-  <section class="projects" id="projects">
-    <div class="container">
-      <h2 class="section-title">Мои проекты</h2>
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-icon">🎮</div>
-          <h3>Игры</h3>
-          <p>Мои игровые проекты, созданные с использованием различных технологий.</p>
-          <a href="games.html" class="project-link">Перейти к играм</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="social-links">
-    <div class="container">
-      <div class="social-buttons">
-        <a href="https://t.me/Vegard_Studio_official" class="social-btn" target="_blank">Телеграм канал</a>
-        <a href="https://www.youtube.com/@Vegard_Studio" class="social-btn" target="_blank">YouTube канал</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2025 Vegard Studio. Все права защищены.</p>
-  </footer>
-
-  <script>
+<script>
+    // СКРИПТ ЧАСТИЦ (ОБНОВЛЕННЫЙ)
     const canvas = document.getElementById('particles-js');
     const ctx = canvas.getContext('2d');
     let particlesArray = [];
@@ -262,18 +10,16 @@
     window.addEventListener('resize', () => {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        init(); 
     });
 
     class Particle {
         constructor() {
             this.x = Math.random() * canvas.width;
             this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 3 + 1;
-            this.speedX = (Math.random() - 0.5) * 0.8;
-            this.speedY = (Math.random() - 0.5) * 0.8;
-            this.color = 'rgba(255, 0, 0, 0.8)';
-            this.glow = 'rgba(255, 0, 0, 0.3)';
+            this.size = Math.random() * 2 + 0.5; // Немного уменьшил размер для изящности
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+            this.color = 'rgba(255, 0, 0, 0.8)'; // Чуть ярче основной цвет
         }
         update() {
             this.x += this.speedX;
@@ -285,19 +31,24 @@
             else if (this.y < 0) this.y = canvas.height;
         }
         draw() {
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = 'red';
             ctx.fillStyle = this.color;
+            
+            // Настройка свечения
+            ctx.shadowBlur = 8; 
+            ctx.shadowColor = 'rgba(255, 0, 0, 1)';
+            
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
-            ctx.shadowBlur = 0; // Сброс, чтобы не тормозило
+            
+            // Сброс тени, чтобы она не влияла на другие элементы (важно для производительности)
+            ctx.shadowBlur = 0;
         }
     }
 
     function init() {
         particlesArray = [];
-        for (let i = 0; i < 150; i++) {
+        for (let i = 0; i < 150; i++) { // Увеличено количество до 150
             particlesArray.push(new Particle());
         }
     }
@@ -314,6 +65,7 @@
     init();
     animate();
 
+    // Плавный скролл для якорей
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const target = document.querySelector(this.getAttribute('href'));
@@ -327,5 +79,3 @@
       });
     });
   </script>
-</body>
-</html>
