@@ -20,14 +20,14 @@
       overflow-x: hidden;
     }
 
-    /* Стили для канваса с частицами */
+    /* Контейнер для частиц */
     #particles-js {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: 0; /* Чтобы было за текстом */
+      z-index: 0;
       pointer-events: none;
     }
 
@@ -40,6 +40,7 @@
       z-index: 1;
     }
 
+    /* Header */
     header {
       position: fixed;
       top: 0;
@@ -87,12 +88,13 @@
       color: #ff0000;
     }
 
+    /* Hero */
     .hero {
       height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent; /* Убрал градиент, чтобы частицы были видны лучше */
+      background: transparent;
       text-align: center;
       position: relative;
       z-index: 1;
@@ -116,6 +118,7 @@
       box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
     }
 
+    /* Projects */
     .projects {
       padding: 10rem 0;
       background: transparent;
@@ -166,6 +169,7 @@
       margin-top: 1rem;
     }
 
+    /* Social */
     .social-buttons {
       display: flex;
       justify-content: center;
@@ -248,7 +252,6 @@
   </footer>
 
   <script>
-    // СКРИПТ ЧАСТИЦ
     const canvas = document.getElementById('particles-js');
     const ctx = canvas.getContext('2d');
     let particlesArray = [];
@@ -259,16 +262,18 @@
     window.addEventListener('resize', () => {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
+        init(); 
     });
 
     class Particle {
         constructor() {
             this.x = Math.random() * canvas.width;
             this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 2 + 1;
-            this.speedX = Math.random() * 1 - 0.5;
-            this.speedY = Math.random() * 1 - 0.5;
-            this.color = 'rgba(255, 0, 0, 0.5)';
+            this.size = Math.random() * 3 + 1;
+            this.speedX = (Math.random() - 0.5) * 0.8;
+            this.speedY = (Math.random() - 0.5) * 0.8;
+            this.color = 'rgba(255, 0, 0, 0.8)';
+            this.glow = 'rgba(255, 0, 0, 0.3)';
         }
         update() {
             this.x += this.speedX;
@@ -280,16 +285,19 @@
             else if (this.y < 0) this.y = canvas.height;
         }
         draw() {
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = 'red';
             ctx.fillStyle = this.color;
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
+            ctx.shadowBlur = 0; // Сброс, чтобы не тормозило
         }
     }
 
     function init() {
         particlesArray = [];
-        for (let i = 0; i < 100; i++) {
+        for (let i = 0; i < 150; i++) {
             particlesArray.push(new Particle());
         }
     }
@@ -306,7 +314,6 @@
     init();
     animate();
 
-    // Плавный скролл для якорей
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const target = document.querySelector(this.getAttribute('href'));
