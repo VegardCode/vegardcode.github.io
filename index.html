@@ -56,7 +56,7 @@
       display: flex; 
       justify-content: space-between; 
       align-items: center;
-      flex-wrap: wrap; /* Для мобильных */
+      flex-wrap: wrap; 
       gap: 10px;
     }
 
@@ -91,10 +91,49 @@
       font-weight: 500;
       transition: 0.3s;
       font-size: 0.95rem;
+      cursor: pointer;
     }
 
     nav a:hover {
       color: #ff0000;
+    }
+
+    /* Стили для модального окна "Скоро" */
+    .shop-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none; /* Скрыто по умолчанию */
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      cursor: pointer;
+    }
+
+    .coming-soon-text {
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 800;
+      color: #ff0000;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      animation: pulseNeon 2s infinite ease-in-out;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+
+    @keyframes pulseNeon {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.4);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.1);
+        text-shadow: 0 0 40px rgba(255, 0, 0, 1), 0 0 70px rgba(255, 0, 0, 0.6);
+        opacity: 1;
+      }
     }
 
     /* Герой-секция */
@@ -111,7 +150,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 8vw, 4rem); /* Адаптивный размер шрифта */
+      font-size: clamp(2.5rem, 8vw, 4rem); 
       color: #ff0000;
       margin-bottom: 1rem;
       text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
@@ -154,7 +193,7 @@
 
     .projects-grid {
       display: flex;
-      flex-wrap: wrap; /* Позволяет карточкам переноситься */
+      flex-wrap: wrap; 
       justify-content: center;
       gap: 20px;
     }
@@ -166,7 +205,7 @@
       padding: 2rem;
       text-align: center;
       width: 100%;
-      max-width: 350px; /* Гибкая ширина */
+      max-width: 350px; 
       transition: 0.3s;
     }
 
@@ -200,7 +239,7 @@
     .social-buttons {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap; /* Адаптивность кнопок */
+      flex-wrap: wrap; 
       gap: 1.5rem;
       position: relative;
       z-index: 1;
@@ -231,7 +270,7 @@
       font-size: 0.9rem;
     }
 
-    /* Адаптивность для совсем маленьких экранов */
+    /* Адаптивность */
     @media (max-width: 480px) {
       .header-content {
         flex-direction: column;
@@ -252,6 +291,10 @@
 </head>
 <body>
 
+  <div class="shop-modal" id="shopModal">
+    <div class="coming-soon-text">Скоро...</div>
+  </div>
+
   <canvas id="particles-js"></canvas>
 
   <header>
@@ -265,6 +308,7 @@
           <li><a href="itme.html">Обо мне</a></li>
           <li><a href="#home">Главная</a></li>
           <li><a href="#projects">Проекты</a></li>
+          <li><a id="shopBtn">Магазин</a></li>
         </ul>
       </nav>
     </div>
@@ -307,6 +351,7 @@
   </footer>
 
   <script>
+    // Логика анимации частиц
     const canvas = document.getElementById('particles-js');
     const ctx = canvas.getContext('2d');
     let particlesArray = [];
@@ -350,7 +395,7 @@
 
     function init() {
         particlesArray = [];
-        let count = (canvas.width < 768) ? 70 : 150; // Меньше частиц на телефонах для плавности
+        let count = (canvas.width < 768) ? 70 : 150; 
         for (let i = 0; i < count; i++) {
             particlesArray.push(new Particle());
         }
@@ -368,6 +413,7 @@
     resizeCanvas();
     animate();
 
+    // Плавный скролл
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const target = document.querySelector(this.getAttribute('href'));
@@ -385,6 +431,18 @@
           });
         }
       });
+    });
+
+    // Логика Магазина
+    const shopBtn = document.getElementById('shopBtn');
+    const shopModal = document.getElementById('shopModal');
+
+    shopBtn.addEventListener('click', () => {
+      shopModal.style.display = 'flex';
+    });
+
+    shopModal.addEventListener('click', () => {
+      shopModal.style.display = 'none';
     });
   </script>
 </body>
