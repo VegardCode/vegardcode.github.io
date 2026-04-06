@@ -146,32 +146,31 @@
       text-align: center;
       position: relative;
       z-index: 1;
-      padding: 100px 20px 20px 20px;
+      padding: 120px 20px 40px 20px;
     }
 
-    /* Стили для центрального плавающего логотипа */
+    /* Плавающий логотип с неоновым контуром */
     .hero-logo-wrapper {
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       display: flex;
       justify-content: center;
     }
 
     .hero-logo {
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 3px solid #ff0000;
-      box-shadow: 0 0 20px rgba(255, 0, 0, 0.6), 0 0 40px rgba(255, 0, 0, 0.3);
-      animation: float 4s ease-in-out infinite;
+      width: clamp(140px, 20vw, 220px); /* Адаптивный размер */
+      height: auto;
+      /* drop-shadow создает свечение именно по контуру прозрачного изображения */
+      filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) drop-shadow(0 0 25px rgba(255, 0, 0, 0.4));
+      animation: floatLogo 4s ease-in-out infinite;
+      user-select: none;
     }
 
-    @keyframes float {
+    @keyframes floatLogo {
       0%, 100% {
-        transform: translateY(0);
+        transform: translateY(0) rotate(0deg);
       }
       50% {
-        transform: translateY(-20px);
+        transform: translateY(-15px) rotate(2deg); /* Небольшое покачивание для живости */
       }
     }
 
@@ -306,11 +305,7 @@
         gap: 1rem;
       }
       .hero h1 {
-        margin-top: 20px;
-      }
-      .hero-logo {
-        width: 120px;
-        height: 120px;
+        margin-top: 15px;
       }
       .social-buttons {
         flex-direction: column;
