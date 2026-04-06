@@ -106,7 +106,7 @@
       width: 100%;
       height: 100%;
       background: rgba(0, 0, 0, 0.9);
-      display: none; /* Скрыто по умолчанию */
+      display: none; 
       justify-content: center;
       align-items: center;
       z-index: 2000;
@@ -146,7 +146,33 @@
       text-align: center;
       position: relative;
       z-index: 1;
-      padding: 20px;
+      padding: 100px 20px 20px 20px;
+    }
+
+    /* Стили для центрального плавающего логотипа */
+    .hero-logo-wrapper {
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-logo {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.6), 0 0 40px rgba(255, 0, 0, 0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
     }
 
     .hero h1 {
@@ -280,7 +306,11 @@
         gap: 1rem;
       }
       .hero h1 {
-        margin-top: 40px;
+        margin-top: 20px;
+      }
+      .hero-logo {
+        width: 120px;
+        height: 120px;
       }
       .social-buttons {
         flex-direction: column;
@@ -316,6 +346,9 @@
 
   <section class="hero" id="home">
     <div class="hero-content container">
+      <div class="hero-logo-wrapper">
+        <img src="logo2.png" alt="Vegard Studio Logo" class="hero-logo">
+      </div>
       <h1>Vegard Studio</h1>
       <p>Мой цифровой дневник IT-путешествия.</p>
       <br>
@@ -333,7 +366,7 @@
           <p>Мои игровые проекты, созданные с использованием различных технологий.</p>
           <a href="games.html" class="project-link">Перейти к играм</a>
         </div>
-        </div>
+      </div>
     </div>
   </section>
 
