@@ -19,6 +19,9 @@
       color: #fff;
       overflow-x: hidden;
       line-height: 1.6;
+      /* Чтобы стикеры не создавали полосы прокрутки */
+      min-height: 100vh;
+      position: relative;
     }
 
     #particles-js {
@@ -29,6 +32,61 @@
       height: 100%;
       z-index: 0; 
       pointer-events: none;
+    }
+
+    /* --- Стили для фоновых стикеров --- */
+    #background-stickers {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1; /* За контентом */
+      pointer-events: none; /* Не мешают кликам */
+      overflow: hidden;
+    }
+
+    .bg-sticker {
+      position: absolute;
+      /* Начальное состояние для плавного появления */
+      opacity: 0;
+      user-select: none;
+      /* Неоновый контур, как у лого */
+      filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 0, 0, 0.2));
+      
+      /* Анимации: появление и плавание */
+      animation: sticker-fade-in 2s ease-out forwards, float-sticker 20s linear infinite;
+    }
+
+    /* Анимация появления */
+    @keyframes sticker-fade-in {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(20px);
+      }
+      100% {
+        opacity: 0.3; /* Максимальная прозрачность стикеров на фоне */
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Анимация хаотичного плавания (будет переопределяться JS для каждого стикера) */
+    @keyframes float-sticker {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      25% {
+        transform: translate(10px, -15px) rotate(5deg);
+      }
+      50% {
+        transform: translate(-10px, -30px) rotate(-5deg);
+      }
+      75% {
+        transform: translate(15px, -15px) rotate(3deg);
+      }
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
     }
 
     .container {
@@ -142,7 +200,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+      background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%);
       text-align: center;
       position: relative;
       z-index: 1;
@@ -157,9 +215,8 @@
     }
 
     .hero-logo {
-      width: clamp(140px, 20vw, 220px); /* Адаптивный размер */
+      width: clamp(140px, 20vw, 220px); 
       height: auto;
-      /* drop-shadow создает свечение именно по контуру прозрачного изображения */
       filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) drop-shadow(0 0 25px rgba(255, 0, 0, 0.4));
       animation: floatLogo 4s ease-in-out infinite;
       user-select: none;
@@ -170,7 +227,7 @@
         transform: translateY(0) rotate(0deg);
       }
       50% {
-        transform: translateY(-15px) rotate(2deg); /* Небольшое покачивание для живости */
+        transform: translateY(-15px) rotate(2deg);
       }
     }
 
@@ -201,8 +258,8 @@
     /* Проекты */
     .projects {
       padding: 6rem 0;
-      background: rgba(255, 255, 255, 0.02);
-      backdrop-filter: blur(3px); 
+      background: rgba(255, 255, 255, 0.01);
+      backdrop-filter: blur(2px); 
       border-top: 1px solid rgba(255, 0, 0, 0.1);
       border-bottom: 1px solid rgba(255, 0, 0, 0.1);
       position: relative;
@@ -219,12 +276,12 @@
     .projects-grid {
       display: flex;
       flex-wrap: wrap; 
-      justify-content: center;
+      justify(center);
       gap: 20px;
     }
 
     .project-card {
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.7);
       border: 1px solid rgba(255, 0, 0, 0.2);
       border-radius: 15px;
       padding: 2rem;
@@ -259,15 +316,15 @@
     /* Соцсети */
     .social-links {
       padding: 4rem 0;
+      position: relative;
+      z-index: 1;
     }
 
     .social-buttons {
       display: flex;
-      justify-content: center;
+      justify(center);
       flex-wrap: wrap; 
       gap: 1.5rem;
-      position: relative;
-      z-index: 1;
     }
 
     .social-btn {
@@ -315,6 +372,8 @@
   </style>
 </head>
 <body>
+
+  <div id="background-stickers"></div>
 
   <div class="shop-modal" id="shopModal">
     <div class="coming-soon-text">Скоро...</div>
@@ -379,7 +438,73 @@
   </footer>
 
   <script>
-    // Логика анимации частиц
+    // --- Логика фоновых стикеров ---
+    const stickersContainer = document.getElementById('background-stickers');
+    // Список твоих файлов
+    const stickerFiles = [
+      'sticker1.png',
+      'sticker2.png',
+      'sticker3.png',
+      'sticker4.png'
+    ];
+
+    // Настройки
+    const minStickers = 15; // Минимальное количество на экране
+    const maxStickers = 25; // Максимальное количество
+
+    function createBackgroundStickers() {
+      // Очищаем контейнер при ресайзе (если нужно)
+      stickersContainer.innerHTML = '';
+      
+      const numberOfStickers = Math.floor(Math.random() * (maxStickers - minStickers + 1)) + minStickers;
+
+      for (let i = 0; i < numberOfStickers; i++) {
+        const sticker = document.createElement('img');
+        
+        // Выбираем случайный файл из списка
+        const randomFile = stickerFiles[Math.floor(Math.random() * stickerFiles.length)];
+        sticker.src = randomFile;
+        sticker.alt = 'Vegard Studio background decal';
+        sticker.classList.add('bg-sticker');
+
+        // --- Случайные параметры для уникальности ---
+        
+        // 1. Позиция (X, Y в процентах)
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        sticker.style.left = `${posX}%`;
+        sticker.style.top = `${posY}%`;
+
+        // 2. Размер (случайный от 40px до 100px)
+        const size = Math.floor(Math.random() * 61) + 40;
+        sticker.style.width = `${size}px`;
+        sticker.style.height = 'auto'; // Сохраняем пропорции
+
+        // 3. Задержка появления (чтобы тухли по очереди)
+        const delay = Math.random() * 4; // от 0 до 4 секунд
+        sticker.style.animationDelay = `${delay}s, 0s`; // Задержка только для fade-in
+
+        // 4. Скорость плавания (от 15 до 35 секунд)
+        const floatDuration = Math.floor(Math.random() * 21) + 15;
+        // Мы применяем длительность плавания отдельно, чтобы не сбить delay появления
+        sticker.style.animationDuration = `2s, ${floatDuration}s`;
+
+        stickersContainer.appendChild(sticker);
+      }
+    }
+
+    // Запускаем создание стикеров
+    createBackgroundStickers();
+
+    // Обновляем при изменении размера окна (чтобы перекрыть новую площадь)
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(createBackgroundStickers, 250); // Дебаунс
+    });
+
+
+    // --- Логика анимации частиц (старая) ---
     const canvas = document.getElementById('particles-js');
     const ctx = canvas.getContext('2d');
     let particlesArray = [];
@@ -399,7 +524,7 @@
             this.size = Math.random() * 2 + 1;
             this.speedX = Math.random() * 0.8 - 0.4;
             this.speedY = Math.random() * 0.8 - 0.4;
-            this.color = 'rgba(255, 0, 0, 0.8)';
+            this.color = 'rgba(255, 0, 0, 0.6)'; // Сделал чуть тусклее, чтоб стикеры не перебивать
         }
         update() {
             this.x += this.speedX;
@@ -412,8 +537,8 @@
         }
         draw() {
             ctx.fillStyle = this.color;
-            ctx.shadowBlur = 12; 
-            ctx.shadowColor = 'rgba(255, 0, 0, 1)';
+            ctx.shadowBlur = 8; 
+            ctx.shadowColor = 'rgba(255, 0, 0, 0.8)';
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
@@ -423,7 +548,7 @@
 
     function init() {
         particlesArray = [];
-        let count = (canvas.width < 768) ? 70 : 150; 
+        let count = (canvas.width < 768) ? 50 : 100; // Немного уменьшил количество частиц
         for (let i = 0; i < count; i++) {
             particlesArray.push(new Particle());
         }
@@ -441,7 +566,7 @@
     resizeCanvas();
     animate();
 
-    // Плавный скролл
+    // Плавный скролл (старый)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const target = document.querySelector(this.getAttribute('href'));
@@ -461,7 +586,7 @@
       });
     });
 
-    // Логика Магазина
+    // Логика Магазина (старая)
     const shopBtn = document.getElementById('shopBtn');
     const shopModal = document.getElementById('shopModal');
 
