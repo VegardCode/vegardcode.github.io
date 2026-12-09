@@ -61,7 +61,7 @@
         .games-container {
             display: flex;
             justify-content: center;
-            align-items: stretch;
+            align-items: center;
             padding: 20px;
             max-width: 1400px;
             margin: 0 auto;
@@ -70,89 +70,29 @@
         }
 
         .game-card {
-            background: rgba(30, 0, 0, 0.7);
+            background: #000000;
             border: 2px solid #ff0000;
             border-radius: 15px;
             overflow: hidden;
             transition: all 0.3s ease;
             position: relative;
             box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
-            width: 320px;
+            width: 100%;
+            max-width: 556px; /* Подогнали под ширину виджета Itch.io */
             display: flex;
-            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
 
         .game-card:hover {
-            transform: translateY(-10px) scale(1.05);
+            transform: translateY(-5px) scale(1.02);
             box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
             border-color: #ff4d4d;
         }
 
-        .game-image {
+        .game-card iframe {
             width: 100%;
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding: 10px;
-        }
-
-        .platform-badge {
-            background: rgba(0, 0, 0, 0.8);
-            color: #fff;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            border: 1px solid #ff0000;
-            font-weight: bold;
-            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
-        }
-
-        .game-info {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .game-title {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            color: #ff6666;
-            text-align: center;
-        }
-
-        .game-description {
-            color: #ffcccc;
-            margin-bottom: 20px;
-            line-height: 1.5;
-            text-align: center;
-            font-size: 0.95rem;
-        }
-
-        .game-button {
-            background: linear-gradient(45deg, #ff0000, #800000);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            width: 100%;
-            text-align: center;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .game-button:hover {
-            background: linear-gradient(45deg, #ff4d4d, #cc0000);
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+            display: block;
         }
 
         .footer {
@@ -195,16 +135,16 @@
     </div>
 
     <div class="games-container">
-    <div class="game-card">
-        <iframe frameborder="0" src="https://itch.io/embed/4108114?bg_color=000000&amp;fg_color=ce1414&amp;link_color=d20b0b&amp;border_color=d80a0a" width="552" height="167">
-            <a href="https://vegard-studio-official.itch.io/mysteriouszone">MysteriousZone by Vegard Studio</a>
-        </iframe>
+        <div class="game-card">
+            <iframe frameborder="0" src="https://itch.io/embed/4108114?bg_color=000000&amp;fg_color=ce1414&amp;link_color=d20b0b&amp;border_color=d80a0a" width="552" height="167">
+                <a href="https://vegard-studio-official.itch.io/mysteriouszone">MysteriousZone by Vegard Studio</a>
+            </iframe>
+        </div>
     </div>
-</div>
 
-<div class="footer">
-    <p>© 2027 Vegard Studio. Все права защищены.</p>
-</div>
+    <div class="footer">
+        <p>© 2027 Vegard Studio. Все права защищены.</p>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -264,17 +204,6 @@
             }
             animate();
         });
-
-        function downloadMZ() {
-            window.open('https://disk.yandex.ru/d/dGipqdCYrAYePA/download', '_blank');
-        }
-
-        function downloadAP() {
-            window.open('https://disk.yandex.ru/d/C4LhabiH50TfrQ', '_blank');
-        }
     </script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script src="global-admin.js"></script>
 </body>
 </html>
