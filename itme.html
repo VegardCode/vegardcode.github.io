@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <style>
+        :root {
+            --red: #ff1e1e;
+            --red-deep: #b30000;
+            --red-glow: rgba(255, 30, 30, 0.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== Canvas-фон: частицы + сетка ===== */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Мягкие световые пятна */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ff1e1e, transparent 70%);
+            top: -150px;
+            left: -150px;
+            animation: orbFloat 14s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #8b0000, transparent 70%);
+            bottom: -120px;
+            right: -120px;
+            animation: orbFloat 18s ease-in-out infinite reverse;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(60px, -40px) scale(1.1); }
+            66% { transform: translate(-40px, 50px) scale(0.95); }
+        }
+
+        /* ===== Контент ===== */
+        .content {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 110px 20px 60px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== Аватар с вращающимся кольцом ===== */
+        .avatar-wrapper {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            margin: 0 auto 40px;
+            animation: avatarFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes avatarFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from var(--ring-angle, 0deg),
+                transparent 0%,
+                var(--red) 15%,
+                #ff8a8a 25%,
+                var(--red) 35%,
+                transparent 50%,
+                transparent 100%
+            );
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+            animation: spin 4s linear infinite;
+            filter: drop-shadow(0 0 12px var(--red-glow));
+        }
+
+        @property --ring-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        @keyframes spin {
+            to { --ring-angle: 360deg; }
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 30, 30, 0.6);
+            background: linear-gradient(135deg, #1a0000, #330000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 0 40px rgba(255, 0, 0, 0.25),
+                0 0 40px rgba(255, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255,255,255,0.25), transparent);
+            animation: avatarShine 4s ease-in-out infinite;
+        }
+
+        @keyframes avatarShine {
+            0%, 60% { left: -80%; }
+            100% { left: 130%; }
+        }
+
+        /* ===== Заголовок ===== */
+        h1 {
+            font-size: clamp(2.4rem, 7vw, 3.8rem);
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ff1e1e, #fff, #ff6b6b, #ff1e1e);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientSlide 5s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 0, 0, 0.45));
+        }
+
+        @keyframes gradientSlide {
+            to { background-position: 300% 0; }
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .subtitle::before,
+        .subtitle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--red));
+        }
+
+        .subtitle::before { left: -50px; transform: scaleX(-1); }
+        .subtitle::after { right: -50px; }
+
+        /* ===== Карточки ===== */
+        .about-section {
+            text-align: left;
+            margin: 0 auto;
+            max-width: 700px;
+            perspective: 1000px;
+        }
+
+        .about-text {
+            position: relative;
+            background: rgba(12, 12, 12, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 30, 30, 0.25);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.6),
+                0 0 0 rgba(255, 0, 0, 0);
+            transform-style: preserve-3d;
+            transition: box-shadow 0.4s ease;
+            overflow: hidden;
+        }
+
+        .about-text::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 30, 30, 0.12), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .about-text:hover::before {
+            opacity: 1;
+        }
+
+        .about-text:hover {
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.7),
+                0 0 50px rgba(255, 30, 30, 0.15);
+        }
+
+        .about-text p {
+            font-size: 1.15rem;
+            line-height: 1.85;
+            color: #d0d0d0;
+        }
+
+        .about-text p + p {
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 30, 30, 0.15);
+        }
+
+        .highlight {
+            color: var(--red);
+            font-weight: bold;
+            text-shadow: 0 0 12px var(--red-glow);
+        }
+
+        /* Бегущая строка-эффект при печати */
+        .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background: var(--red);
+            vertical-align: text-bottom;
+            margin-left: 4px;
+            animation: blink 0.8s step-end infinite;
+            box-shadow: 0 0 10px var(--red);
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* ===== Кнопки ===== */
+        .button-container {
+            display: flex;
+            gap: 22px;
+            margin-top: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            position: relative;
+            text-decoration: none;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden;
+            isolation: isolate;
+            background: rgba(255, 30, 30, 0.08);
+            border: 1px solid rgba(255, 30, 30, 0.5);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.35s ease,
+                        color 0.35s ease;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+            transform: translateX(-110%);
+            transition: transform 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--red), var(--red-deep));
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: -2;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow:
+                0 15px 35px rgba(255, 30, 30, 0.45),
+                0 0 25px rgba(255, 30, 30, 0.35);
+            color: #fff;
+        }
+
+        .btn:hover::before { transform: translateX(110%); }
+        .btn:hover::after { opacity: 1; }
+
+        .btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-secondary::after {
+            background: linear-gradient(135deg, #fff, #d0d0d0);
+        }
+
+        .btn-secondary:hover {
+            color: #0a0a0a;
+            box-shadow:
+                0 15px 35px rgba(255, 255, 255, 0.25),
+                0 0 25px rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== Появление при скролле ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px) scale(0.97);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .reveal-d1 { transition-delay: 0.15s; }
+        .reveal-d2 { transition-delay: 0.3s; }
+        .reveal-d3 { transition-delay: 0.45s; }
+
+        /* ===== Мобильная адаптация ===== */
+        @media (max-width: 640px) {
+            .content { padding-top: 70px; }
+            .avatar-wrapper { width: 160px; height: 160px; }
+            .avatar { font-size: 60px; }
+            .about-text { padding: 30px 22px; }
+            .subtitle::before, .subtitle::after { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="content">
+        <div class="avatar-wrapper reveal">
+            <div class="avatar-ring"></div>
+            <div class="avatar">👤</div>
+        </div>
+
+        <h1 class="reveal reveal-d1">Обо мне</h1>
+        <div class="subtitle reveal reveal-d2">Кто я и чем занимаюсь</div>
+
+        <div class="about-section">
+            <div class="about-text reveal reveal-d2" id="tilt-card">
+                <p><span class="highlight" id="typing"></span><span class="cursor-blink" id="cursor"></span> Меня зовут Семён. Я увлекаюсь различными направлениями, включая музыку, монтаж, работу с графикой (Photoshop), инвестирование и программирование. Программирование стало основным фокусом моей профессиональной деятельности.</p>
+
+                <p>Особый интерес вызывают нейросети: промт-инженеринг и вайбкодинг. При этом я стараюсь избегать чрезмерного использования автоматизированных решений, чтобы сосредоточиться на фундаментальных аспектах обучения.</p>
+
+                <p>Данный сайт создан как любительский проект. Он размещён на бесплатном хостинге и разработан с использованием нейросетей, что позволило ускорить процесс создания. Углублённо изучать языки для вёрстки сайтов я пока не планирую, так как это выходит за рамки текущих задач (мне лень на самом деле).</p>
+
+                <div class="button-container reveal reveal-d3">
+                    <a href="https://github.com/VegardCode" target="_blank" class="btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                        GitHub
+                    </a>
+                    <a href="https://clc.li/ydKTQ" target="_blank" class="btn btn-secondary">
+                        <span style="font-size:1.1rem">❤</span>
+                        Поддержать автора
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ===== Canvas: интерактивные частицы с соединяющими линиями ===== */
+        (function () {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: null, y: null, radius: 160 };
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initParticles();
+            }
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.4;
+                    this.vy = (Math.random() - 0.5) * 0.4;
+                    this.size = Math.random() * 2 + 0.5;
+                    const r = 160 + Math.floor(Math.random() * 95);
+                    this.color = `rgba(${r}, 20, 20, `;
+                    this.alpha = Math.random() * 0.5 + 0.2;
+                    this.pulse = Math.random() * Math.PI * 2;
+                    this.pulseSpeed = 0.01 + Math.random() * 0.02;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.pulse += this.pulseSpeed;
+
+                    // отталкивание от курсора
+                    if (mouse.x !== null) {
+                        const dx = this.x - mouse.x;
+                        const dy = this.y - mouse.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < mouse.radius && dist > 0.01) {
+                            const force = (mouse.radius - dist) / mouse.radius;
+                            this.x += (dx / dist) * force * 2;
+                            this.y += (dy / dist) * force * 2;
+                        }
+                    }
+
+                    if (this.x < -20) this.x = canvas.width + 20;
+                    if (this.x > canvas.width + 20) this.x = -20;
+                    if (this.y < -20) this.y = canvas.height + 20;
+                    if (this.y > canvas.height + 20) this.y = -20;
+                }
+                draw() {
+                    const a = this.alpha * (0.6 + 0.4 * Math.sin(this.pulse));
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color + a + ')';
+                    ctx.shadowColor = '#ff1e1e';
+                    ctx.shadowBlur = 8;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            function initParticles() {
+                const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 18000));
+                particles = Array.from({ length: count }, () => new Particle());
+            }
+
+            function connectLines() {
+                const maxDist = 120;
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < maxDist) {
+                            const opacity = (1 - dist / maxDist) * 0.25;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(255, 40, 40, ${opacity})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            let running = true;
+            function animate() {
+                if (running) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach(p => { p.update(); p.draw(); });
+                    connectLines();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', e => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+            // Пауза, когда вкладка не видна
+            document.addEventListener('visibilitychange', () => {
+                running = !document.hidden;
+            });
+
+            resize();
+            animate();
+        })();
+
+        /* ===== Появление при скролле ===== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+
+        /* ===== Эффект печати для приветствия ===== */
+        (function () {
+            const text = 'Привет!';
+            const el = document.getElementById('typing');
+            let i = 0;
+
+            function type() {
+                if (i <= text.length) {
+                    el.textContent = text.slice(0, i);
+                    i++;
+                    setTimeout(type, 90 + Math.random() * 80);
+                } else {
+                    setTimeout(() => {
+                        i = 0;
+                        type();
+                    }, 6000);
+                }
+            }
+            // Начинаем печать, когда блок виден
+            const obs = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    type();
+                    obs.disconnect();
+                }
+            });
+            obs.observe(el);
+        })();
+
+        /* ===== 3D-наклон карточки за курсором ===== */
+        (function () {
+            const card = document.getElementById('tilt-card');
+            if (!card || window.matchMedia('(pointer: coarse)').matches) return;
+
+            const maxTilt = 6;
+
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const px = x / rect.width - 0.5;
+                const py = y / rect.height - 0.5;
+
+                card.style.transform =
+                    `rotateY(${px * maxTilt}deg) rotateX(${-py * maxTilt}deg)`;
+                card.style.setProperty('--mx', (x / rect.width * 100) + '%');
+                card.style.setProperty('--my', (y / rect.height * 100) + '%');
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+                card.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+                setTimeout(() => { card.style.transition = ''; }, 600);
+            });
+        })();
+    </script>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="global-admin.js"></script>
+</body>
+</html>
